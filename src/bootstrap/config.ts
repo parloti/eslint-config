@@ -161,7 +161,10 @@ async function loadScopedPluginConfigs(
     buildScopedPluginConfigLoaders(options, scopedPluginConfig),
   );
 
-  return applyBasePath(pluginConfigResults.flat(), scopedPluginConfig.basePath);
+  return applyBasePath(
+    [...pluginConfigResults.flat(), ...(scopedPluginConfig.configs ?? [])],
+    scopedPluginConfig.basePath,
+  );
 }
 
 export { config };

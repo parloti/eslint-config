@@ -1,3 +1,4 @@
+import type { ConfigObject } from "@eslint/core";
 import type { Linter } from "eslint";
 import type { DependenciesRuleOptions } from "eslint-plugin-boundaries";
 
@@ -51,6 +52,9 @@ type RuntimePluginName = "angular-eslint";
 interface ScopedPluginConfig {
   /** Base directory to which the selected flat configs apply. */
   basePath: string;
+
+  /** Additional flat configs scoped to the package. */
+  configs?: readonly ConfigObject[];
 
   /** Plugins explicitly included for the package. */
   plugins: readonly PluginName[];
