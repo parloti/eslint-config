@@ -12,7 +12,7 @@ import { describe, expect, it, vi } from "vitest";
  * ```
  */
 async function loadImportXConfigs(): Promise<Linter.Config[]> {
-  const { importX } = await import(".");
+  const { importX } = await import("./import-x");
 
   return importX();
 }
