@@ -8,7 +8,7 @@
 
 > **config**(`options?`): `Promise`\<`Config`\<`RulesConfig`\>[]\>
 
-Defined in: [config.ts:112](https://github.com/parloti/eslint-config/blob/801b0bf1d7f38f6aa4c099a9337844acd6b05b6f/src/bootstrap/config.ts#L112)
+Defined in: [config.ts:112](https://github.com/parloti/eslint-config/blob/bd30b3f81fb6102de4d117cea8ef4bc916c019af/src/bootstrap/config.ts#L112)
 
 Creates the ESLint configuration with optional plugin customization.
 
