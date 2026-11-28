@@ -14,7 +14,11 @@ export async function packageJson(): Promise<Linter.Config[]> {
   const { default: pluginModule } = await import("eslint-package-json");
 
   return defineConfig(pluginModule.configs.recommended, {
-    files: ["packages/*/package.json", "apps/*/package.json"],
+    files: [
+      "apps/*/package.json",
+      "extensions/*/package.json",
+      "packages/*/package.json",
+    ],
     name: "monorepo support",
     rules: { "package-json/no-nested-exports": "off" },
   });

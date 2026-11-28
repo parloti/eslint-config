@@ -33,6 +33,7 @@ async function buildCustomErrorRules(): Promise<Linter.Config[]> {
           "error",
           { allow: ["**/node_modules/**"] },
         ],
+        "import-x/no-self-import": "error",
       },
     },
   ];
