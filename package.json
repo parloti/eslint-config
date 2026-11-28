@@ -49,7 +49,6 @@
     "lint:staged": "npx --yes tsx scripts/lint-staged.ts",
     "fmt": "npm run prettier -- --write",
     "\n    • ------------ helpers  ------------ •": "",
-    "check:rules": "npx --yes eslint-config-prettier eslint.config.ts",
     "eslint:inspect": "npx --yes @eslint/config-inspector",
     "\n# ---------------- TESTING  ---------------- #": "",
     "e2e": "npx --yes vitest run --no-color --config vitest.config.e2e.ts",
