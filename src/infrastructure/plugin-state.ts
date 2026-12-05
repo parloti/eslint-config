@@ -13,19 +13,6 @@ const defaultDisabledPlugins = [
 ] as const satisfies readonly DefaultDisabledPluginName[];
 
 /**
- * Checks whether a plugin is disabled by default.
- * @param pluginName Input pluginName value.
- * @returns Return value output.
- * @example
- * ```typescript
- * isPluginDisabledByDefault("vitest-e2e");
- * ```
- */
-function isPluginDisabledByDefault(pluginName: PluginName): boolean {
-  return (defaultDisabledPlugins as readonly PluginName[]).includes(pluginName);
-}
-
-/**
  * Resolves whether a plugin should be enabled in the final config.
  * @param pluginName Input pluginName value.
  * @param pluginStates Explicit plugin state overrides.
@@ -35,7 +22,7 @@ function isPluginDisabledByDefault(pluginName: PluginName): boolean {
  * isPluginEnabled("vitest-e2e", { "vitest-e2e": true });
  * ```
  */
-function isPluginEnabled(
+export function isPluginEnabled(
   pluginName: PluginName,
   pluginStates?: PluginStateOverrides,
 ): boolean {
@@ -53,6 +40,19 @@ function isPluginEnabled(
   }
 
   return isDefaultEnabled;
+}
+
+/**
+ * Checks whether a plugin is disabled by default.
+ * @param pluginName Input pluginName value.
+ * @returns Return value output.
+ * @example
+ * ```typescript
+ * isPluginDisabledByDefault("vitest-e2e");
+ * ```
+ */
+function isPluginDisabledByDefault(pluginName: PluginName): boolean {
+  return (defaultDisabledPlugins as readonly PluginName[]).includes(pluginName);
 }
 
 /**
@@ -74,5 +74,3 @@ function reportRedundantPluginStateIfNeeded(
     reportRedundantPluginState(pluginName, isPluginStateEnabled);
   }
 }
-
-export { isPluginEnabled };

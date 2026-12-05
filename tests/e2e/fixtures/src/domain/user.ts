@@ -1,5 +1,5 @@
 /** Domain model representing a registered user. */
-interface User {
+export interface User {
   /** Unique user identifier. */
   id: string;
 
@@ -25,5 +25,3 @@ const userLabel = getUserLabel({ id: "user-1", name: "Ada" });
 if (userLabel.length === 0) {
   throw new Error("User label cannot be empty.");
 }
-
-export type { User };

@@ -24,6 +24,29 @@ export interface ConfigOptions {
 export type PluginStateOverrides = DomainPluginStateOverrides;
 
 /**
+ * Creates the ESLint configuration with optional plugin customization.
+ * @param options Input options value.
+ * @returns Return value output.
+ * @example
+ * ```typescript
+ * config();
+ * ```
+ */
+export async function config(
+  options: ConfigOptions = {},
+): Promise<Linter.Config[]> {
+  const pluginConfigs = await loadGlobalPluginConfigs(options);
+  const scopedPluginConfigs = await Promise.all(
+    options.scopedPlugins?.map((scopedPluginConfig) =>
+      loadScopedPluginConfigs(options, scopedPluginConfig),
+    ) ?? [],
+  );
+  const configs = [...pluginConfigs, ...scopedPluginConfigs.flat()];
+
+  return configs.length === 0 ? [] : defineConfig(...configs);
+}
+
+/**
  * Scopes config entries to a package base directory.
  * @param configs Config entries to scope.
  * @param basePath Package base directory.
@@ -101,27 +124,6 @@ function buildScopedPluginConfigLoaders(
 }
 
 /**
- * Creates the ESLint configuration with optional plugin customization.
- * @param options Input options value.
- * @returns Return value output.
- * @example
- * ```typescript
- * config();
- * ```
- */
-async function config(options: ConfigOptions = {}): Promise<Linter.Config[]> {
-  const pluginConfigs = await loadGlobalPluginConfigs(options);
-  const scopedPluginConfigs = await Promise.all(
-    options.scopedPlugins?.map((scopedPluginConfig) =>
-      loadScopedPluginConfigs(options, scopedPluginConfig),
-    ) ?? [],
-  );
-  const configs = [...pluginConfigs, ...scopedPluginConfigs.flat()];
-
-  return configs.length === 0 ? [] : defineConfig(...configs);
-}
-
-/**
  * Loads configuration selected through global plugin state overrides.
  * @param options Input options value.
  * @returns Config entries selected for global composition.
@@ -166,5 +168,3 @@ async function loadScopedPluginConfigs(
     scopedPluginConfig.basePath,
   );
 }
-
-export { config };

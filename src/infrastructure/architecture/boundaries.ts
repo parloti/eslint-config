@@ -102,7 +102,7 @@ const ignores = ["**/*.{spec,test,e2e}.ts", "**/__tests__/**"];
  * const configs = boundaries();
  * ```
  */
-function boundaries(): Linter.Config[] {
+export function boundaries(): Linter.Config[] {
   const settings: Settings = {
     ...strict.settings,
     "boundaries/elements": elements,
@@ -126,5 +126,3 @@ function boundaries(): Linter.Config[] {
 
   return defineConfig(configObject);
 }
-
-export { boundaries };

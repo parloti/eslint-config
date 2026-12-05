@@ -15,19 +15,6 @@ const missingModulePattern =
   /Cannot find module|ERR_MODULE_NOT_FOUND|MODULE_NOT_FOUND/u;
 
 /**
- * Checks whether an error represents a missing runtime module.
- * @param error Input error value.
- * @returns Return value output.
- * @example
- * ```typescript
- * const missing = isMissingModuleError(new Error("Cannot find module 'x'"));
- * ```
- */
-function isMissingModuleError(error: unknown): boolean {
-  return missingModulePattern.test(String(error));
-}
-
-/**
  * Reports a plugin loading issue using runtime-aware messaging.
  * @param pluginName Input pluginName value.
  * @param error Input error value.
@@ -37,7 +24,7 @@ function isMissingModuleError(error: unknown): boolean {
  * reportPluginLoadIssue("vitest", new Error("Cannot find module"), "optional");
  * ```
  */
-function reportPluginLoadIssue(
+export function reportPluginLoadIssue(
   pluginName: PluginName,
   error: unknown,
   mode: LoadMode,
@@ -65,7 +52,7 @@ function reportPluginLoadIssue(
  * reportRedundantPluginState("vitest-e2e", false);
  * ```
  */
-function reportRedundantPluginState(
+export function reportRedundantPluginState(
   pluginName: PluginName,
   isEnabled: boolean,
 ): void {
@@ -76,4 +63,15 @@ function reportRedundantPluginState(
   process.stderr.write(`${[header, detail, hint].join("\n")}\n`);
 }
 
-export { reportPluginLoadIssue, reportRedundantPluginState };
+/**
+ * Checks whether an error represents a missing runtime module.
+ * @param error Input error value.
+ * @returns Return value output.
+ * @example
+ * ```typescript
+ * const missing = isMissingModuleError(new Error("Cannot find module 'x'"));
+ * ```
+ */
+function isMissingModuleError(error: unknown): boolean {
+  return missingModulePattern.test(String(error));
+}

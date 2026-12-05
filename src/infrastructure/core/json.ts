@@ -10,7 +10,7 @@ import { defineConfig } from "eslint/config";
  * await json();
  * ```
  */
-async function json(): Promise<Linter.Config[]> {
+export async function json(): Promise<Linter.Config[]> {
   const { default: jsonPlugin } = await import("@eslint/json");
 
   return defineConfig(
@@ -28,5 +28,3 @@ async function json(): Promise<Linter.Config[]> {
     })),
   );
 }
-
-export { json };

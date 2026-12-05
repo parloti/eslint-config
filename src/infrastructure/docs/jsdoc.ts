@@ -10,7 +10,7 @@ import { defineConfig } from "eslint/config";
  *  console.log(await jsdoc());
  * ```
  */
-async function jsdoc(): Promise<Linter.Config[]> {
+export async function jsdoc(): Promise<Linter.Config[]> {
   const { default: jsdocPlugin } = await import("eslint-plugin-jsdoc");
 
   return defineConfig({
@@ -24,5 +24,3 @@ async function jsdoc(): Promise<Linter.Config[]> {
     name: "jsdoc/custom",
   });
 }
-
-export { jsdoc };

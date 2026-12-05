@@ -10,10 +10,8 @@ import { defineConfig } from "eslint/config";
  * await markdown();
  * ```
  */
-async function markdown(): Promise<Linter.Config[]> {
+export async function markdown(): Promise<Linter.Config[]> {
   const { default: markdownPlugin } = await import("@eslint/markdown");
   const recommendedConfig = markdownPlugin.configs.recommended[0];
   return defineConfig({ ...recommendedConfig, language: "markdown/gfm" });
 }
-
-export { markdown };

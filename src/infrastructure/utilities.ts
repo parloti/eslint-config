@@ -5,7 +5,7 @@ import type { PluginName } from "../domain";
 import { reportPluginLoadIssue } from "./diagnostics";
 
 /** Runtime loading modes for plugin config loaders. */
-type LoadMode = "optional" | "required";
+export type LoadMode = "optional" | "required";
 
 /**
  * Loads a plugin config with a helpful, colorful error message on failure.
@@ -18,7 +18,7 @@ type LoadMode = "optional" | "required";
  * loadPluginConfig();
  * ```
  */
-async function loadPluginConfig(
+export async function loadPluginConfig(
   pluginName: PluginName,
   loader: () => Linter.Config[] | Promise<Linter.Config[]>,
   mode: LoadMode = "optional",
@@ -35,7 +35,3 @@ async function loadPluginConfig(
     return [];
   }
 }
-
-export { loadPluginConfig };
-
-export type { LoadMode };

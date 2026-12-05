@@ -2,36 +2,17 @@ import type { ConfigObject } from "@eslint/core";
 import type { Linter } from "eslint";
 import type { DependenciesRuleOptions } from "eslint-plugin-boundaries";
 
-/** Type definition for rule data. */
-type ArchitecturePluginName = "boundaries" | "import-x";
-
-/** Dependency rule options object used by the boundaries plugin. */
-type BoundariesElementTypesOptions = DependenciesRuleOptions;
-
 /** Rule entry shape used for repository-owned boundaries dependency rules. */
-type BoundariesElementTypesRuleEntry = [
+export type BoundariesElementTypesRuleEntry = [
   Linter.RuleSeverity,
   BoundariesElementTypesOptions,
 ];
 
-/** Type definition for rule data. */
-type CorePluginName =
-  "codeperfect" | "eslint" | "json" | "resolver" | "typescript";
-
 /** Plugins that are disabled by default and can only be explicitly enabled. */
-type DefaultDisabledPluginName = "angular-eslint" | "vitest-e2e";
-
-/** Plugins that are enabled by default and can only be explicitly disabled. */
-type DefaultEnabledPluginName = Exclude<PluginName, DefaultDisabledPluginName>;
+export type DefaultDisabledPluginName = "angular-eslint" | "vitest-e2e";
 
 /** Type definition for rule data. */
-type DocumentationPluginName = "comments" | "jsdoc" | "markdown";
-
-/** Type definition for rule data. */
-type DomainPluginName = "rxjs-x";
-
-/** Type definition for rule data. */
-type PluginName =
+export type PluginName =
   | ArchitecturePluginName
   | CorePluginName
   | DocumentationPluginName
@@ -41,15 +22,13 @@ type PluginName =
   | TestingPluginName;
 
 /** Type definition for explicit plugin state overrides. */
-type PluginStateOverrides = Partial<
+export type PluginStateOverrides = Partial<
   Record<DefaultDisabledPluginName, true> &
     Record<DefaultEnabledPluginName, false>
 >;
 
-/** Type definition for rule data. */
-type RuntimePluginName = "angular-eslint";
 /** Explicit plugin selection scoped to one package root. */
-interface ScopedPluginConfig {
+export interface ScopedPluginConfig {
   /** Base directory to which the selected flat configs apply. */
   basePath: string;
 
@@ -59,17 +38,30 @@ interface ScopedPluginConfig {
   /** Plugins explicitly included for the package. */
   plugins: readonly PluginName[];
 }
+
+/** Type definition for rule data. */
+type ArchitecturePluginName = "boundaries" | "import-x";
+
+/** Dependency rule options object used by the boundaries plugin. */
+type BoundariesElementTypesOptions = DependenciesRuleOptions;
+
+/** Type definition for rule data. */
+type CorePluginName =
+  "codeperfect" | "eslint" | "json" | "resolver" | "typescript";
+
+/** Plugins that are enabled by default and can only be explicitly disabled. */
+type DefaultEnabledPluginName = Exclude<PluginName, DefaultDisabledPluginName>;
+
+/** Type definition for rule data. */
+type DocumentationPluginName = "comments" | "jsdoc" | "markdown";
+
+/** Type definition for rule data. */
+type DomainPluginName = "rxjs-x";
+/** Type definition for rule data. */
+type RuntimePluginName = "angular-eslint";
 /** Type definition for rule data. */
 type StylePluginName =
   "package-json" | "perfectionist" | "prettier" | "stylistic" | "unicorn";
 
 /** Type definition for rule data. */
 type TestingPluginName = "playwright" | "vitest" | "vitest-e2e";
-
-export type {
-  BoundariesElementTypesRuleEntry,
-  DefaultDisabledPluginName,
-  PluginName,
-  PluginStateOverrides,
-  ScopedPluginConfig,
-};

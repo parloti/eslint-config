@@ -1,5 +1,5 @@
 /** Ordered module taxonomy matching RFC-0003. */
-const moduleTaxonomy = [
+export const moduleTaxonomy = [
   { pluginName: "codeperfect" },
   { pluginName: "eslint" },
   { pluginName: "json" },
@@ -21,5 +21,3 @@ const moduleTaxonomy = [
   { pluginName: "prettier" },
   { pluginName: "boundaries" },
 ] as const;
-
-export { moduleTaxonomy };

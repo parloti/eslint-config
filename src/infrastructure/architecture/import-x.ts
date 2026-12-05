@@ -3,6 +3,37 @@ import type { Linter } from "eslint";
 import { defineConfig } from "eslint/config";
 
 /**
+ * Loads the import-x plugin configuration.
+ * @returns Return value output.
+ * @example
+ * ```typescript
+ * await importX();
+ * ```
+ */
+export async function importX(): Promise<Linter.Config[]> {
+  return defineConfig(
+    ...(await buildCustomErrorRules()),
+    {
+      name: "import-x/custom-typescript",
+      rules: {
+        "import-x/no-relative-parent-imports": "off",
+        "import-x/unambiguous": "off",
+      },
+    },
+    {
+      files: ["*", "packages/*/*"],
+      name: "import-x/custom-root-config-files",
+      rules: { "import-x/no-default-export": "off" },
+    },
+    {
+      files: ["**/*.{spec,test,e2e}.ts"],
+      name: "import-x/custom-test-files",
+      rules: { "import-x/no-nodejs-modules": "off" },
+    },
+  );
+}
+
+/**
  * Build custom error rules for import-x plugin by excluding certain rules
  * and ensuring no overlap with existing configurations.
  * @returns Return value output.
@@ -38,36 +69,3 @@ async function buildCustomErrorRules(): Promise<Linter.Config[]> {
     },
   ];
 }
-
-/**
- * Loads the import-x plugin configuration.
- * @returns Return value output.
- * @example
- * ```typescript
- * await importX();
- * ```
- */
-async function importX(): Promise<Linter.Config[]> {
-  return defineConfig(
-    ...(await buildCustomErrorRules()),
-    {
-      name: "import-x/custom-typescript",
-      rules: {
-        "import-x/no-relative-parent-imports": "off",
-        "import-x/unambiguous": "off",
-      },
-    },
-    {
-      files: ["*", "packages/*/*"],
-      name: "import-x/custom-root-config-files",
-      rules: { "import-x/no-default-export": "off" },
-    },
-    {
-      files: ["**/*.{spec,test,e2e}.ts"],
-      name: "import-x/custom-test-files",
-      rules: { "import-x/no-nodejs-modules": "off" },
-    },
-  );
-}
-
-export { importX };

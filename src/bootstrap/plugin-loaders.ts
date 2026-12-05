@@ -46,7 +46,7 @@ function createStaticLoaderFactory(loader: ConfigLoader): PluginLoaderFactory {
 }
 
 /** Documented config loader registry keyed by public module name. */
-const pluginLoaders = {
+export const pluginLoaders = {
   "angular-eslint": {
     loader: createStaticLoaderFactory(angularEslint),
     mode: "optional",
@@ -89,5 +89,3 @@ const pluginLoaders = {
     mode: "optional",
   },
 } as const satisfies Record<PluginName, unknown>;
-
-export { pluginLoaders };

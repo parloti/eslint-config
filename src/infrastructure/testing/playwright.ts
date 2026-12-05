@@ -10,7 +10,7 @@ import { defineConfig } from "eslint/config";
  * await playwright();
  * ```
  */
-async function playwright(): Promise<Linter.Config[]> {
+export async function playwright(): Promise<Linter.Config[]> {
   const playwrightModule = await import("eslint-plugin-playwright");
   const { configs } = playwrightModule.default;
 
@@ -19,5 +19,3 @@ async function playwright(): Promise<Linter.Config[]> {
     files: ["tests/e2e/**/*.ts"],
   });
 }
-
-export { playwright };

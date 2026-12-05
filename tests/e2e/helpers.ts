@@ -29,8 +29,82 @@ interface StderrCaptureOutcome<T> {
  * const names = collectConfigNames(await config());
  * ```
  */
-function collectConfigNames(flatConfigs: Linter.Config[]): string[] {
+export function collectConfigNames(flatConfigs: Linter.Config[]): string[] {
   return flatConfigs.flatMap((entry) => entry.name ?? []);
+}
+
+/**
+ * Detects a config entry carrying the \@eslint/json recommended rules.
+ * `defineConfig`-derived entries carry auto-generated names, so they are
+ * identified by rules content instead of by name.
+ * @param flatConfig The config entry to inspect.
+ * @returns Whether the entry carries the recommended JSON rules.
+ * @example
+ * ```typescript
+ * hasJsonRecommendedRules(flatConfigs[0]);
+ * ```
+ */
+export function hasJsonRecommendedRules(flatConfig: Linter.Config): boolean {
+  const rules = flatConfig.rules ?? {};
+
+  return Object.keys(rules).some((ruleName) => ruleName.startsWith("json/"));
+}
+
+/**
+ * Lints a fixture code string through the generated flat config.
+ * @param fixtureCode The fixture code under test.
+ * @param filePath The fixture file path used for project resolution.
+ * @returns The lint results for the fixture code.
+ * @example
+ * ```typescript
+ * const results = await lintFixtureCode("const x = 1;", "src/fixture.ts");
+ * ```
+ */
+export async function lintFixtureCode(
+  fixtureCode: string,
+  filePath: string,
+): Promise<ESLint.LintResult[]> {
+  const linter = await createLinter();
+
+  return linter.lintText(fixtureCode, { filePath });
+}
+
+/**
+ * Lints fixture files on disk through the generated flat config.
+ * @param filePaths The fixture file paths to lint.
+ * @returns The lint results for the fixture files.
+ * @example
+ * ```typescript
+ * const results = await lintFixtureFiles(["src/fixture.ts"]);
+ * ```
+ */
+export async function lintFixtureFiles(
+  filePaths: string[],
+): Promise<ESLint.LintResult[]> {
+  const linter = await createLinter();
+
+  return linter.lintFiles(filePaths);
+}
+
+/**
+ * Runs an async action while capturing its stderr output.
+ * @template T The action result type.
+ * @param action The async action under capture.
+ * @returns The action result and captured stderr output.
+ * @example
+ * ```typescript
+ * const outcome = await runWithStderrCapture(() => config({ boundaries: {} }));
+ * ```
+ */
+export async function runWithStderrCapture<T>(
+  action: () => Promise<T>,
+): Promise<StderrCaptureOutcome<T>> {
+  const stderrSpy = vi
+    .spyOn(process.stderr, "write")
+    .mockImplementation(() => true);
+  const result = await action();
+
+  return { result, stderrOutput: readStderrOutput(stderrSpy) };
 }
 
 /**
@@ -52,59 +126,6 @@ async function createLinter(): Promise<ESLint> {
 }
 
 /**
- * Detects a config entry carrying the \@eslint/json recommended rules.
- * `defineConfig`-derived entries carry auto-generated names, so they are
- * identified by rules content instead of by name.
- * @param flatConfig The config entry to inspect.
- * @returns Whether the entry carries the recommended JSON rules.
- * @example
- * ```typescript
- * hasJsonRecommendedRules(flatConfigs[0]);
- * ```
- */
-function hasJsonRecommendedRules(flatConfig: Linter.Config): boolean {
-  const rules = flatConfig.rules ?? {};
-
-  return Object.keys(rules).some((ruleName) => ruleName.startsWith("json/"));
-}
-
-/**
- * Lints a fixture code string through the generated flat config.
- * @param fixtureCode The fixture code under test.
- * @param filePath The fixture file path used for project resolution.
- * @returns The lint results for the fixture code.
- * @example
- * ```typescript
- * const results = await lintFixtureCode("const x = 1;", "src/fixture.ts");
- * ```
- */
-async function lintFixtureCode(
-  fixtureCode: string,
-  filePath: string,
-): Promise<ESLint.LintResult[]> {
-  const linter = await createLinter();
-
-  return linter.lintText(fixtureCode, { filePath });
-}
-
-/**
- * Lints fixture files on disk through the generated flat config.
- * @param filePaths The fixture file paths to lint.
- * @returns The lint results for the fixture files.
- * @example
- * ```typescript
- * const results = await lintFixtureFiles(["src/fixture.ts"]);
- * ```
- */
-async function lintFixtureFiles(
-  filePaths: string[],
-): Promise<ESLint.LintResult[]> {
-  const linter = await createLinter();
-
-  return linter.lintFiles(filePaths);
-}
-
-/**
  * Reads the combined stderr output captured by a stderr spy.
  * @param stderrSpy The active stderr write spy.
  * @returns The combined captured stderr messages.
@@ -118,32 +139,3 @@ function readStderrOutput(
 ): string {
   return stderrSpy.mock.calls.map(([chunk]) => String(chunk)).join("");
 }
-
-/**
- * Runs an async action while capturing its stderr output.
- * @template T The action result type.
- * @param action The async action under capture.
- * @returns The action result and captured stderr output.
- * @example
- * ```typescript
- * const outcome = await runWithStderrCapture(() => config({ boundaries: {} }));
- * ```
- */
-async function runWithStderrCapture<T>(
-  action: () => Promise<T>,
-): Promise<StderrCaptureOutcome<T>> {
-  const stderrSpy = vi
-    .spyOn(process.stderr, "write")
-    .mockImplementation(() => true);
-  const result = await action();
-
-  return { result, stderrOutput: readStderrOutput(stderrSpy) };
-}
-
-export {
-  collectConfigNames,
-  hasJsonRecommendedRules,
-  lintFixtureCode,
-  lintFixtureFiles,
-  runWithStderrCapture,
-};
