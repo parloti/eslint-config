@@ -12,18 +12,20 @@ import { defineConfig } from "eslint/config";
  * ```
  */
 export async function angularEslint(): Promise<Linter.Config[]> {
-  const [{ configs, processInlineTemplates }, { codeperfectAngularPlugin }] =
-    await Promise.all([
-      import("angular-eslint"),
-      import("@codeperfect/eslint-plugin/angular"),
-    ]);
+  const [
+    { configs, processInlineTemplates = {} },
+    { codeperfectAngularPlugin },
+  ] = await Promise.all([
+    import("angular-eslint"),
+    import("@codeperfect/eslint-plugin/angular"),
+  ]);
 
   return defineConfig(
     {
       extends: [configs.tsRecommended],
       files: ["**/*.ts"],
       name: "angular-eslint/ts-recommended",
-      processor: processInlineTemplates ?? {},
+      processor: processInlineTemplates,
     },
     {
       extends: [configs.templateRecommended, configs.templateAccessibility],

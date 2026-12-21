@@ -1,13 +1,16 @@
 import type { PluginName } from "../domain";
 import type { LoadMode } from "./utilities";
 
+/** ANSI escape character. */
+const ansiEscape = "\u{1B}";
+
 /** ANSI escape sequences for colored console output. */
 const ansi = {
-  bold: "\u{1B}[1m",
-  cyan: "\u{1B}[36m",
-  red: "\u{1B}[31m",
-  reset: "\u{1B}[0m",
-  yellow: "\u{1B}[33m",
+  bold: `${ansiEscape}[1m`,
+  cyan: `${ansiEscape}[36m`,
+  red: `${ansiEscape}[31m`,
+  reset: `${ansiEscape}[0m`,
+  yellow: `${ansiEscape}[33m`,
 } as const;
 
 /** Matches common missing-module error text across package managers and runtimes. */
