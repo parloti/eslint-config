@@ -14,21 +14,25 @@ vi.mock(
 
 describe("rxjs-x config", () => {
   it("returns custom configs", async () => {
-    // Arrange
-    const expectedConfigName = "rxjs-x/custom";
-
     // Act
-    const { hasExpectedConfig } = await (async () => {
-      const configs = await rxjsX();
-
-      return {
-        hasExpectedConfig: configs.some(
-          (config) => config.name === expectedConfigName,
-        ),
-      };
-    })();
+    const configs = await rxjsX();
 
     // Assert
-    expect(hasExpectedConfig).toBe(true);
+    expect(configs).toStrictEqual([
+      { files: ["**/*.ts"] },
+      {
+        name: "rxjs-x/custom",
+        rules: {
+          "rxjs-x/no-ignored-default-value": "off",
+          "rxjs-x/no-subclass": "off",
+          "rxjs-x/no-unbound-methods": "off",
+        },
+      },
+      {
+        files: ["**/*.spec.ts", "**/*.e2e.ts"],
+        name: "rxjs-x/custom-spec",
+        rules: { "rxjs-x/no-ignored-error": "off" },
+      },
+    ]);
   });
 });

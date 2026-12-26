@@ -8,11 +8,20 @@ describe("style/package-json", () => {
     const expectedRuleId = "package-json/valid-fields";
 
     // Act
-    const [recommendedConfig] = await packageJson();
+    const [recommendedConfig, monorepoConfig] = await packageJson();
 
     // Assert
     const rules = recommendedConfig?.rules ?? {};
 
     expect(rules[expectedRuleId]).toBe("error");
+    expect(monorepoConfig).toStrictEqual({
+      files: [
+        "apps/*/package.json",
+        "extensions/*/package.json",
+        "packages/*/package.json",
+      ],
+      name: "monorepo support",
+      rules: { "package-json/no-nested-exports": "off" },
+    });
   });
 });

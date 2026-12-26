@@ -55,4 +55,19 @@ describe("pluginLoaders", () => {
     // Assert
     expect(actualModes).toStrictEqual(expectedModes);
   });
+
+  it("creates a callable loader for every module", () => {
+    // Arrange
+    const entries = Object.entries(pluginLoaders);
+
+    // Act
+    const loaderFactories = entries.map(([, { loader }]) => loader({}));
+    const boundariesConfigs = pluginLoaders.boundaries.loader({})();
+
+    // Assert
+    expect(
+      loaderFactories.every((loader) => typeof loader === "function"),
+    ).toBe(true);
+    expect(Array.isArray(boundariesConfigs)).toBe(true);
+  });
 });

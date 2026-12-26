@@ -51,7 +51,10 @@ export const pluginLoaders = {
     loader: createStaticLoaderFactory(angularEslint),
     mode: "optional",
   },
-  boundaries: { loader: () => boundaries, mode: "optional" },
+  boundaries: {
+    loader: createStaticLoaderFactory(boundaries),
+    mode: "optional",
+  },
   codeperfect: {
     loader: createStaticLoaderFactory(codeperfect),
     mode: "required",
