@@ -1,5 +1,2 @@
-export {
-  config,
-  type ConfigOptions,
-  type PluginStateOverrides,
-} from "./bootstrap";
+export { config, type ConfigOptions } from "./bootstrap";
+export type { PluginStateOverrides } from "./domain";

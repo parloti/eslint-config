@@ -1,5 +1,1 @@
-export {
-  config,
-  type ConfigOptions,
-  type PluginStateOverrides,
-} from "./config";
+export { config, type ConfigOptions } from "./config";

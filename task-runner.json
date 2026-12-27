@@ -1109,7 +1109,7 @@
           ],
           "inputs": ["**/*"]
         },
-        "subtasks": ["test", "e2e", "mutation"]
+        "subtasks": ["test", "e2e", "mutation", "test:linux", "e2e:linux"]
       },
       "test:all:fast": {
         "cache": {
@@ -1167,7 +1167,7 @@
           ],
           "inputs": ["**/*"]
         },
-        "subtasks": ["test", "e2e"]
+        "subtasks": ["test", "e2e", "test:linux", "e2e:linux"]
       },
       "docs": {
         "cache": {
@@ -1351,6 +1351,122 @@
           "docs",
           "test:all:fast"
         ]
+      },
+      "test:linux": {
+        "cache": {
+          "env": ["CI", "NODE_ENV", "NODE_OPTIONS"],
+          "exclude": [
+            "**/node_modules",
+            "**/node_modules/**",
+            "**/.git",
+            "**/.git/**",
+            ".git",
+            ".git/**",
+            ".cache",
+            ".cache/**",
+            "audit",
+            "audit/**",
+            "node_modules",
+            "node_modules/**",
+            "dist",
+            "dist/**",
+            "build",
+            "build/**",
+            "out",
+            "out/**",
+            "coverage",
+            "coverage/**",
+            "logs",
+            "logs/**",
+            "reports",
+            "reports/**",
+            "temp",
+            "temp/**",
+            "tmp",
+            "tmp/**",
+            ".stryker-tmp",
+            ".stryker-tmp/**",
+            ".angular",
+            ".angular/**",
+            ".vscode",
+            ".vscode/**",
+            ".idea",
+            ".idea/**",
+            "playwright-report",
+            "playwright-report/**",
+            "test-results",
+            "test-results/**",
+            "blob-report",
+            "blob-report/**",
+            "docs/api",
+            "docs/api/**",
+            "*.tsbuildinfo",
+            "*.log",
+            "*.tgz",
+            ".eslintcache",
+            ".stylelintcache"
+          ],
+          "inputs": ["**/*"]
+        },
+        "run": { "kind": "npm", "script": "test:linux" }
+      },
+      "e2e:linux": {
+        "cache": {
+          "env": ["CI", "NODE_ENV", "NODE_OPTIONS"],
+          "exclude": [
+            "**/node_modules",
+            "**/node_modules/**",
+            "**/.git",
+            "**/.git/**",
+            ".git",
+            ".git/**",
+            ".cache",
+            ".cache/**",
+            "audit",
+            "audit/**",
+            "node_modules",
+            "node_modules/**",
+            "dist",
+            "dist/**",
+            "build",
+            "build/**",
+            "out",
+            "out/**",
+            "coverage",
+            "coverage/**",
+            "logs",
+            "logs/**",
+            "reports",
+            "reports/**",
+            "temp",
+            "temp/**",
+            "tmp",
+            "tmp/**",
+            ".stryker-tmp",
+            ".stryker-tmp/**",
+            ".angular",
+            ".angular/**",
+            ".vscode",
+            ".vscode/**",
+            ".idea",
+            ".idea/**",
+            "playwright-report",
+            "playwright-report/**",
+            "test-results",
+            "test-results/**",
+            "blob-report",
+            "blob-report/**",
+            "docs/api",
+            "docs/api/**",
+            "*.tsbuildinfo",
+            "*.log",
+            "*.tgz",
+            ".eslintcache",
+            ".stylelintcache"
+          ],
+          "inputs": ["**/*"]
+        },
+        "run": { "kind": "npm", "script": "e2e:linux" }
       }
     }
   },

@@ -2,10 +2,7 @@ import type { Linter } from "eslint";
 
 import { defineConfig } from "eslint/config";
 
-import type {
-  PluginStateOverrides as DomainPluginStateOverrides,
-  ScopedPluginConfig,
-} from "../domain";
+import type { PluginStateOverrides, ScopedPluginConfig } from "../domain";
 
 import { moduleTaxonomy } from "../domain";
 import { isPluginEnabled, loadPluginConfig } from "../infrastructure";
@@ -19,9 +16,6 @@ export interface ConfigOptions {
   /** Package-scoped plugin profiles for monorepo configuration. */
   scopedPlugins?: readonly ScopedPluginConfig[];
 }
-
-/** Plugin state overrides accepted by the public configuration factory. */
-export type PluginStateOverrides = DomainPluginStateOverrides;
 
 /**
  * Creates the ESLint configuration with optional plugin customization.
